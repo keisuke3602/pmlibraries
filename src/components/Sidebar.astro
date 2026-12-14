@@ -1,8 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
-import { SITE, yearMonth } from '../site';
+import { SITE, getPublishedPosts, yearMonth } from '../site';
 
-const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date);
+const posts = await getPublishedPosts();
 const pages = await getCollection('pages');
 const imageOf = (permalink: string) => pages.find((p) => p.data.permalink === permalink)?.data.image;
 

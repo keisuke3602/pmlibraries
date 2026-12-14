@@ -48,6 +48,12 @@ const imageOverrides = {
   '/wp-content/uploads/2021/12/productmanagercareerpaths.png': '/images/pm-roles-and-skills/career-paths.png',
 };
 
+// Articles linked in their English original that have since been translated here.
+const translatedHere = {
+  'https://blackboxofpm.com/7-heuristics-for-being-a-product-director-875d7e260516': '/2026/12/17/プロダクトディレクターのための7つの経験則/',
+  'https://blackboxofpm.com/product-partnerships-a2d23dff2410': '/2026/12/18/プロダクトパートナーシップ前編/',
+};
+
 function safeDecode(s) {
   try { return decodeURIComponent(s); } catch { return s; }
 }
@@ -138,8 +144,10 @@ function makeTurndown(currentPath, tocAnchors = new Map()) {
   td.addRule('link', {
     filter: (n) => n.nodeName === 'A' && n.getAttribute('href'),
     replacement: (c, n) => {
-      const href = localizeUrl(n.getAttribute('href'), currentPath);
+      const original = localizeUrl(n.getAttribute('href'), currentPath);
+      const href = translatedHere[original] ? encodeURI(translatedHere[original]) : original;
       if (!c.trim()) return '';
+      if (translatedHere[original]) return `[${c}](${href})`;
       // Markdown links cannot carry a target, so keep WordPress's new-tab links as inline HTML.
       if (n.getAttribute('target') === '_blank') {
         return `<a href="${href.replace(/"/g, '%22')}" target="_blank" rel="noopener">${c}</a>`;
@@ -191,7 +199,7 @@ const pagesDir = path.join(root, 'src/content/pages');
 const handWritten = new Set();
 for (const d of [postsDir, pagesDir]) {
   fs.mkdirSync(d, { recursive: true });
-  for (const f of fs.readdirSync(d)) {
+  for (const f of fs.readdirSync(d).filter((f) => f.endsWith('.md'))) {
     const text = fs.readFileSync(path.join(d, f), 'utf8');
     if (/^wpId: /m.test(text)) fs.rmSync(path.join(d, f));
     else handWritten.add(JSON.parse(text.match(/^permalink: (.+)$/m)?.[1] ?? 'null'));

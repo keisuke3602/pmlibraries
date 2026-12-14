@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Rebuild every morning at 07:05 JST so posts dated for that day go live.
+  schedule:
+    - cron: '5 22 * * *'
   workflow_dispatch:
 
 permissions:

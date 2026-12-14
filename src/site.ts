@@ -1,3 +1,5 @@
+import { getCollection } from 'astro:content';
+
 export const SITE = {
   title: 'PM Library',
   description:
@@ -61,6 +63,10 @@ export const SITE = {
     },
   ],
 };
+
+// Posts dated in the future stay out of the build until a scheduled deploy on or after their date.
+export const getPublishedPosts = async () =>
+  (await getCollection('posts', ({ data }) => data.date <= new Date())).sort((a, b) => +b.data.date - +a.data.date);
 
 // List pages name what they hold, so search engines don't see the site description on every one.
 export const listDescription = (label: string, posts: { data: { title: string } }[]) => {

@@ -1,12 +1,12 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { SITE, formatDate, summarize } from '../site';
+import { SITE, formatDate, getPublishedPosts, summarize } from '../site';
 
 // Posts and pages keep their WordPress URLs, so existing links and search results still work.
 export async function getStaticPaths() {
   const strip = (p: string) => p.replace(/^\/|\/$/g, '');
-  const posts = await getCollection('posts');
+  const posts = await getPublishedPosts();
   const pages = await getCollection('pages');
   return [
     ...posts.map((entry) => ({ params: { permalink: strip(entry.data.permalink) }, props: { entry } })),
