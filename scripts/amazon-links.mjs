@@ -4,6 +4,8 @@
 export const AMAZON_TAG = 'pmlibrary-22';
 
 const shortLinks = {
+  // Cracking the PM Career: was an amazon.com link; readers buy from amazon.co.jp.
+  'https://amzn.to/3ydnXKU': 'https://www.amazon.co.jp/dp/0984782893?tag=pmlibrary-22',
   'https://amzn.to/38OCUKg': 'https://www.amazon.co.jp/-/e/B002CB2SDC?tag=pmlibrary-22',
   'https://amzn.to/38QoARy': 'https://www.amazon.co.jp/-/e/B00IJ83UZW?tag=pmlibrary-22',
   'https://amzn.to/39A6fIK': 'https://www.amazon.co.jp/dp/B00MTL340G?tag=pmlibrary-22',
