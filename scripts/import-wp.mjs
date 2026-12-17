@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import TurndownService from 'turndown';
 import { gfm } from 'turndown-plugin-gfm';
+import { retagAmazon } from './amazon-links.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, 'wp-export', f), 'utf8'));
@@ -189,7 +190,7 @@ function permalinkOf(p) {
 }
 
 function write(dir, file, fm, body) {
-  fs.writeFileSync(path.join(dir, file), frontmatter(fm) + body);
+  fs.writeFileSync(path.join(dir, file), frontmatter(fm) + retagAmazon(body));
 }
 
 const postsDir = path.join(root, 'src/content/posts');
